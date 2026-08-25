@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prime Shine Solutions, LLC - Game Development Company</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background: linear-gradient(180deg, #f6f9ff 0%, #ffffff 100%);
+            color: #2d3748;
+            line-height: 1.8;
+            -webkit-font-smoothing: antialiased;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 24px 64px;
+        }
+
+        /* ===== Nav ===== */
+        nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 8px 0 32px;
+        }
+        .nav-logo {
+            font-size: 17px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            color: #4f46e5;
+        }
+        .nav-links a {
+            color: #64748b;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            margin-left: 24px;
+            transition: color 0.2s;
+        }
+        .nav-links a:hover {
+            color: #4f46e5;
+        }
+
+        /* ===== Hero ===== */
+        .hero {
+            padding: 48px 0 40px;
+            border-bottom: 1px solid #eef2f7;
+            margin-bottom: 8px;
+        }
+        .hero-badge {
+            display: inline-block;
+            font-size: 12px;
+            font-weight: 700;
+            color: #4f46e5;
+            background: #eef2ff;
+            padding: 4px 14px;
+            border-radius: 20px;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+        }
+        .hero-company {
+            font-size: 40px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            line-height: 1.2;
+            margin-bottom: 16px;
+            color: #1e293b;
+        }
+        .hero-company em {
+            font-style: normal;
+            color: #4f46e5;
+        }
+        .hero-sub {
+            font-size: 17px;
+            color: #64748b;
+            max-width: 560px;
+        }
+
+        /* ===== Section ===== */
+        section {
+            padding: 44px 0;
+            border-bottom: 1px solid #eef2f7;
+        }
+        .section-tag {
+            font-size: 12px;
+            font-weight: 700;
+            color: #4f46e5;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+        }
+        h2 {
+            font-size: 26px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: #1e293b;
+        }
+        p {
+            font-size: 15px;
+            color: #475569;
+            margin-bottom: 12px;
+        }
+        p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* ===== About ===== */
+        .about-grid {
+            margin-top: 16px;
+        }
+        .about-row {
+            padding: 16px 0;
+            border-bottom: 1px solid #eef2f7;
+        }
+        .about-row:last-child {
+            border-bottom: none;
+        }
+        .about-row strong {
+            display: block;
+            font-size: 15px;
+            color: #1e293b;
+            margin-bottom: 4px;
+        }
+        .about-row span {
+            font-size: 14px;
+            color: #64748b;
+        }
+
+        /* ===== Games ===== */
+        .game-list {
+            margin-top: 8px;
+        }
+        .game {
+            padding: 20px 0;
+            border-bottom: 1px solid #eef2f7;
+        }
+        .game:last-child {
+            border-bottom: none;
+        }
+        .game-name {
+            font-size: 17px;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 4px;
+        }
+        .game-name .status {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 600;
+            padding: 2px 10px;
+            border-radius: 10px;
+            vertical-align: middle;
+            margin-left: 8px;
+            letter-spacing: 0.5px;
+        }
+        .game-name .status.live {
+            color: #059669;
+            background: #ecfdf5;
+        }
+        .game-name .status.soon {
+            color: #d97706;
+            background: #fffbeb;
+        }
+        .game-desc {
+            font-size: 14px;
+            color: #64748b;
+        }
+
+        /* ===== Values ===== */
+        .values {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-top: 8px;
+        }
+        @media (max-width: 520px) {
+            .values {
+                grid-template-columns: 1fr;
+            }
+        }
+        .value {
+            padding: 20px;
+            background: #ffffff;
+            border: 1px solid #eef2f7;
+            border-radius: 12px;
+            transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+        }
+        .value:hover {
+            border-color: #c7d2fe;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(79, 70, 229, 0.08);
+        }
+        .value-title {
+            font-size: 15px;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 6px;
+        }
+        .value-desc {
+            font-size: 14px;
+            color: #64748b;
+            margin-bottom: 0;
+        }
+
+        /* ===== Updates ===== */
+        .update-list {
+            margin-top: 8px;
+        }
+        .update {
+            padding: 14px 0;
+            border-bottom: 1px solid #eef2f7;
+        }
+        .update:last-child {
+            border-bottom: none;
+        }
+        .update-date {
+            font-size: 12px;
+            color: #4f46e5;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+        .update-text {
+            font-size: 15px;
+            color: #334155;
+        }
+
+        /* ===== FAQ ===== */
+        .faq-list {
+            margin-top: 8px;
+        }
+        .faq {
+            padding: 14px 0;
+            border-bottom: 1px solid #eef2f7;
+        }
+        .faq:last-child {
+            border-bottom: none;
+        }
+        .faq-q {
+            font-size: 15px;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 4px;
+        }
+        .faq-a {
+            font-size: 14px;
+            color: #64748b;
+        }
+
+        /* ===== Contact ===== */
+        .contact-block {
+            margin-top: 16px;
+            padding: 24px;
+            background: #ffffff;
+            border: 1px solid #eef2f7;
+            border-radius: 12px;
+        }
+        .contact-line {
+            font-size: 15px;
+            color: #334155;
+            margin-bottom: 8px;
+        }
+        .contact-line a {
+            color: #4f46e5;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .contact-line a:hover {
+            text-decoration: underline;
+        }
+
+        /* ===== Footer ===== */
+        footer {
+            padding-top: 32px;
+            font-size: 13px;
+            color: #94a3b8;
+        }
+        .footer-links {
+            margin-bottom: 8px;
+        }
+        .footer-links a {
+            color: #64748b;
+            text-decoration: none;
+            margin-right: 20px;
+        }
+        .footer-links a:hover {
+            color: #4f46e5;
+        }
+
+        @media (max-width: 600px) {
+            .hero-company { font-size: 32px; }
+            .nav-links a { margin-left: 14px; font-size: 13px; }
+            section { padding: 32px 0; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Nav -->
+        <nav>
+            <div class="nav-logo">Prime Shine Solutions</div>
+            <div class="nav-links">
+                <a href="#about">About</a>
+                <a href="#games">Games</a>
+                <a href="#values">Values</a>
+                <a href="#updates">Updates</a>
+                <a href="#contact">Contact</a>
+            </div>
+        </nav>
+
+        <!-- Hero -->
+        <div class="hero">
+            <div class="hero-badge">✨ INDEPENDENT GAME STUDIO</div>
+            <div class="hero-company">Bright games,<br>brighter <em>moments.</em></div>
+            <div class="hero-sub">Prime Shine Solutions, LLC is an independent game studio creating casual, cheerful mobile games that bring a little shine to everyday life.</div>
+        </div>
+
+        <!-- About -->
+        <section id="about">
+            <div class="section-tag">About Us</div>
+            <h2>Who we are</h2>
+            <p>Prime Shine Solutions, LLC was built on a simple belief: games can make the world feel a little brighter. We craft light, friendly mobile games that are easy to pick up, satisfying to play, and made for everyone.</p>
+            <p>Our team believes in clean design, positive energy, and experiences that fit into real life. Whether you have a minute or an hour, there's always time for a little fun.</p>
+
+            <div class="about-grid">
+                <div class="about-row">
+                    <strong>Our Mission</strong>
+                    <span>To create bright, enjoyable games that add a little sparkle to everyday moments.</span>
+                </div>
+                <div class="about-row">
+                    <strong>Our Approach</strong>
+                    <span>Focused teams, careful polish, and games made to be loved — not just downloaded.</span>
+                </div>
+                <div class="about-row">
+                    <strong>Our Audience</strong>
+                    <span>Casual players of all ages looking for quick, cheerful entertainment.</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Games -->
+        <section id="games">
+            <div class="section-tag">Our Games</div>
+            <h2>What we've made</h2>
+
+            <div class="game-list">
+                <div class="game">
+                    <div class="game-name">Shine Match <span class="status live">Live</span></div>
+                    <div class="game-desc">A sparkling matching puzzle. Swap gems, create combos, and keep the shine going.</div>
+                </div>
+                <div class="game">
+                    <div class="game-name">Happy Farm <span class="status live">Live</span></div>
+                    <div class="game-desc">Grow, merge, and decorate your own cozy farm in this relaxing simulation.</div>
+                </div>
+                <div class="game">
+                    <div class="game-name">Glow Sort <span class="status soon">Coming Soon</span></div>
+                    <div class="game-desc">A calming color-sorting puzzle with a soft, glowing aesthetic.</div>
+                </div>
+                <div class="game">
+                    <div class="game-name">Wonder Words <span class="status soon">In Development</span></div>
+                    <div class="game-desc">A delightful word game where every puzzle unlocks something new.</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Values -->
+        <section id="values">
+            <div class="section-tag">What We Believe</div>
+            <h2>Our values</h2>
+
+            <div class="values">
+                <div class="value">
+                    <div class="value-title">Bright by Design</div>
+                    <div class="value-desc">Cheerful colors, positive vibes, and games that make you smile.</div>
+                </div>
+                <div class="value">
+                    <div class="value-title">Quality in Every Detail</div>
+                    <div class="value-desc">We polish everything, because small touches make games shine.</div>
+                </div>
+                <div class="value">
+                    <div class="value-title">Everyone Can Play</div>
+                    <div class="value-desc">Simple rules and friendly design, open to players of all ages.</div>
+                </div>
+                <div class="value">
+                    <div class="value-title">Respect Your Time</div>
+                    <div class="value-desc">Quick sessions, instant joy. Our games fit into any moment.</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Updates -->
+        <section id="updates">
+            <div class="section-tag">News &amp; Updates</div>
+            <h2>What's new</h2>
+
+            <div class="update-list">
+                <div class="update">
+                    <div class="update-date">2026 · August</div>
+                    <div class="update-text">Shine Match celebrates 500,000 downloads. Thank you, players!</div>
+                </div>
+                <div class="update">
+                    <div class="update-date">2026 · July</div>
+                    <div class="update-text">Happy Farm launches worldwide with a new seasonal update.</div>
+                </div>
+                <div class="update">
+                    <div class="update-date">2026 · June</div>
+                    <div class="update-text">Glow Sort enters early development — our most relaxing title yet.</div>
+                </div>
+                <div class="update">
+                    <div class="update-date">2026 · May</div>
+                    <div class="update-text">Shine Match adds 30 new levels in its biggest update yet.</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ -->
+        <section id="faq">
+            <div class="section-tag">FAQ</div>
+            <h2>Common questions</h2>
+
+            <div class="faq-list">
+                <div class="faq">
+                    <div class="faq-q">Are your games free to play?</div>
+                    <div class="faq-a">Yes. All our games are free to download and play, supported by optional ads and in-game purchases.</div>
+                </div>
+                <div class="faq">
+                    <div class="faq-q">Do you collect my personal data?</div>
+                    <div class="faq-a">We collect only the minimum data needed to run and improve our games. See our Privacy Policy for details.</div>
+                </div>
+                <div class="faq">
+                    <div class="faq-q">Can I collaborate or partner with you?</div>
+                    <div class="faq-a">We're always happy to hear from players and partners. Reach out using the contact details below.</div>
+                </div>
+                <div class="faq">
+                    <div class="faq-q">How do I report a problem?</div>
+                    <div class="faq-a">Email us and we'll take a look as soon as we can. Your feedback makes our games better.</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact -->
+        <section id="contact">
+            <div class="section-tag">Contact</div>
+            <h2>Get in touch</h2>
+            <p>Questions, feedback, or business inquiries — we'd love to hear from you.</p>
+            <div class="contact-block">
+                <div class="contact-line">Prime Shine Solutions, LLC</div>
+                <div class="contact-line">Email: <a href="mailto:williefuller19998@gmail.com">williefuller19998@gmail.com</a></div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <div class="footer-links">
+                <a href="/privacy">Privacy Policy</a>
+                <a href="/terms">Terms of Service</a>
+            </div>
+            <div>&copy; 2026 Prime Shine Solutions, LLC. All rights reserved.</div>
+        </footer>
+    </div>
+</body>
+</html>
